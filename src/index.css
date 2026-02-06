@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TIMS Design System - Institutional Academic Theme */
+
+@layer base {
+  :root {
+    /* Institutional Navy Blue - Primary */
+    --primary: 213 58% 20%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Medical Green - Secondary */
+    --secondary: 152 45% 35%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Orange Accent - CTA Only */
+    --accent: 24 95% 53%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Backgrounds */
+    --background: 0 0% 100%;
+    --foreground: 213 58% 15%;
+
+    /* Light grey surface */
+    --muted: 210 20% 96%;
+    --muted-foreground: 213 30% 40%;
+
+    /* Cards */
+    --card: 0 0% 100%;
+    --card-foreground: 213 58% 15%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 58% 15%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 210 20% 88%;
+    --input: 210 20% 88%;
+    --ring: 213 58% 20%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar */
+    --sidebar-background: 213 58% 15%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 152 45% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 213 58% 25%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 213 58% 25%;
+    --sidebar-ring: 152 45% 45%;
+
+    /* Custom tokens for TIMS */
+    --hero-gradient: linear-gradient(135deg, hsl(213 58% 20%) 0%, hsl(213 58% 30%) 100%);
+    --section-gradient: linear-gradient(180deg, hsl(210 20% 96%) 0%, hsl(0 0% 100%) 100%);
+    --card-shadow: 0 4px 20px -4px hsl(213 58% 20% / 0.12);
+    --card-shadow-hover: 0 8px 30px -4px hsl(213 58% 20% / 0.18);
+  }
+
+  .dark {
+    --background: 213 58% 8%;
+    --foreground: 210 20% 95%;
+    --card: 213 58% 12%;
+    --card-foreground: 210 20% 95%;
+    --popover: 213 58% 12%;
+    --popover-foreground: 210 20% 95%;
+    --primary: 210 40% 70%;
+    --primary-foreground: 213 58% 10%;
+    --secondary: 152 35% 45%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 213 50% 15%;
+    --muted-foreground: 210 20% 65%;
+    --accent: 24 85% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 213 50% 20%;
+    --input: 213 50% 20%;
+    --ring: 152 45% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Merriweather', serif;
+    @apply font-bold text-primary;
+  }
+}
+
+@layer components {
+  .section-gradient {
+    background: var(--section-gradient);
+  }
+
+  .hero-gradient {
+    background: var(--hero-gradient);
+  }
+
+  .card-shadow {
+    box-shadow: var(--card-shadow);
+  }
+
+  .card-shadow-hover:hover {
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+  }
+
+  @keyframes slide-in-left {
+    from {
+      transform: translateX(-50px);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(50px);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-in-bottom {
+    from {
+      transform: translateY(50px);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-on-scroll {
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .animate-slide-left.is-visible {
+    animation: slide-in-left 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-slide-right.is-visible {
+    animation: slide-in-right 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-slide-bottom.is-visible {
+    animation: slide-in-bottom 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @media (max-width: 768px) {
+
+    .animate-slide-left.is-visible,
+    .animate-slide-right.is-visible {
+      animation: slide-in-bottom 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  }
+
+  @keyframes vertical-marquee {
+    0% {
+      transform: translateY(0);
+    }
+
+    100% {
+      transform: translateY(-50%);
+    }
+  }
+
+  .animate-marquee-vertical {
+    animation: vertical-marquee 40s linear infinite;
+  }
+
+  .animate-marquee-vertical:hover {
+    animation-play-state: paused;
+  }
+
+  .announcement-sidebar {
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  @keyframes horizontal-marquee {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-marquee-horizontal {
+    animation: horizontal-marquee 40s linear infinite;
+  }
+
+  .animate-marquee-horizontal:hover {
+    animation-play-state: paused;
+  }
+
+  .bright-text {
+    color: rgba(255, 255, 255, 0.95) !important;
+  }
+}
